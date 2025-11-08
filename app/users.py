@@ -9,8 +9,12 @@ from fastapi_users.authentication import (
 )
 from fastapi_users.db import SQLAlchemyUserDatabase
 from app.db import User, get_user_db
+from dotenv import load_dotenv
+import os
 
-SECRET = "sakjdhkjad872323"
+load_dotenv()
+
+SECRET =os.getenv("SECRET")
 
 
 class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
